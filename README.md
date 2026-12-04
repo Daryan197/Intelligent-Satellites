@@ -96,5 +96,3 @@ The long-term vision is to demonstrate how intelligent satellites can independen
 ---
 
 **Project Focus:** Artificial Intelligence | Machine Learning | Satellite Technology | Edge AI | Wildfire Detection
-
-**Author:** Daryan Wynter
