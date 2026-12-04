@@ -1,98 +1,180 @@
-# Intelligent Satellites: Using Onboard Machine Learning for Early Wildfire Detection
 
-## Project Overview
+# Radiation-Robust Intelligent Satellites
+### Evaluating and Improving the Fault Tolerance of Quantized Machine Learning Models for Onboard Wildfire Detection
 
-Wildfires can spread rapidly, making early detection critical for protecting communities, wildlife, and natural environments.
+## Overview
 
-This project explores how artificial intelligence and satellite technology can work together to identify potential wildfires earlier by using **onboard machine learning (ML)**.
+Satellites operate in harsh radiation environments where high-energy particles can interfere with electronic components and cause computational errors.
 
-The goal is to develop a machine learning model capable of analyzing satellite imagery directly onboard a satellite, identifying early signs of wildfire activity, such as smoke and heat signatures, without relying entirely on sending large amounts of raw satellite data back to Earth for processing.
+One example is a **Single-Event Upset (SEU)**, which occurs when a radiation event causes a bit in a computer's memory to change its state. These errors can potentially affect machine learning models running onboard satellites, leading to incorrect predictions and reduced reliability.
 
-By performing AI inference onboard, satellites could potentially detect fire-related activity faster, reduce unnecessary data transmissions, and improve the efficiency of environmental monitoring systems.
+This project investigates how radiation-induced bit errors affect quantized machine learning models used for early wildfire detection.
+
+Using a lightweight MobileNet architecture, the project will simulate bit flips in model weights, measure their impact on wildfire detection performance, and investigate software-level techniques for improving model resilience.
+
+The ultimate goal is to explore how intelligent satellites can maintain reliable AI-based environmental monitoring capabilities despite potential hardware faults caused by radiation.
+
+## Research Question
+
+**How do radiation-induced bit flips affect the reliability of quantized machine learning models used for onboard wildfire detection, and what low-cost techniques can improve their resilience?**
 
 ## Project Objectives
 
-- Develop a machine learning model capable of identifying potential wildfire activity from satellite imagery.
-- Explore lightweight ML models suitable for onboard satellite processing.
-- Investigate how edge AI can reduce the need to transmit large volumes of raw satellite data.
-- Identify early indicators of wildfires, including thermal anomalies and smoke patterns.
-- Explore how detected wildfire activity could be communicated to ground stations and emergency response systems.
+- Develop a lightweight machine learning model capable of identifying wildfire-related imagery.
+- Convert the trained model into an INT8 quantized representation.
+- Simulate radiation-induced Single-Event Upsets through controlled bit-flip injection.
+- Investigate how different bit positions affect model predictions.
+- Measure the degradation of wildfire detection recall under different fault conditions.
+- Evaluate software-level fault protection techniques.
+- Compare model reliability, computational overhead, and protection effectiveness.
 
-## How It Works
+## How the System Works
 
-The proposed system follows a simplified workflow:
+The proposed system follows this workflow:
 
-1. **Satellite Image Collection:** Satellite sensors capture imagery of Earth's surface.
-2. **Onboard Image Processing:** Satellite imagery is prepared for machine learning analysis.
-3. **Machine Learning Detection:** A lightweight ML model analyzes the imagery for potential wildfire indicators.
-4. **Fire Identification:** The system identifies and classifies possible wildfire activity.
-5. **Alert Generation:** When a potential wildfire is detected, the satellite generates a detection alert containing relevant information.
-6. **Ground Communication:** Detection information is transmitted to a ground station for further analysis and verification.
+1. **Satellite Image Collection:** Obtain satellite imagery containing normal environmental conditions, smoke, and wildfire activity.
+2. **Machine Learning Training:** Train a MobileNet model to classify wildfire-related imagery.
+3. **Model Quantization:** Convert the trained model from FP32 to INT8 to reduce storage and computational requirements.
+4. **Fault Injection:** Introduce simulated random bit flips into the quantized model's weights to represent potential radiation-induced errors.
+5. **Performance Evaluation:** Measure how the injected errors affect model predictions and wildfire detection recall.
+6. **Fault Protection:** Apply techniques such as weight clipping and redundancy to improve model reliability.
+7. **Experimental Comparison:** Compare the original, corrupted, and protected models under different fault conditions.
+
+## Technical Concepts
+
+| Concept | Description |
+|---|---|
+| Single-Event Upset (SEU) | A radiation-induced change in the state of a memory bit |
+| MobileNet | A lightweight convolutional neural network architecture |
+| Quantization | Reducing model weight precision, such as FP32 to INT8 |
+| Bit-Flip Injection | Artificially changing binary bits to simulate memory corruption |
+| Edge AI | Running machine learning directly on local hardware |
+| Fault Tolerance | The ability of a system to continue operating despite errors |
+| Weight Clipping | Restricting model weights to a predefined numerical range |
+| Redundancy | Using additional computations or model copies to detect or mitigate errors |
 
 ## Proposed Technologies
 
 | Technology | Purpose |
 |---|---|
 | Python | Primary programming language |
-| TensorFlow / PyTorch | Machine learning development |
-| OpenCV | Satellite image processing |
-| NumPy & Pandas | Data processing and analysis |
+| PyTorch | Model development and training |
+| TensorFlow Lite | INT8 model conversion and deployment experiments |
+| NumPy | Binary manipulation and fault injection |
+| OpenCV | Image processing |
 | Scikit-learn | Model evaluation |
-| Satellite Imagery | Training and testing data |
-| Edge AI | Simulating onboard ML inference |
+| Matplotlib | Experimental visualization |
+| Jupyter Notebook | Research and experimentation |
 
-## Potential Data Sources
+## Dataset Sources
 
-The project will explore publicly available satellite and wildfire datasets, including:
+The project will investigate publicly available satellite and wildfire datasets.
+
+Potential sources include:
 
 - **NASA FIRMS:** Active fire and thermal anomaly observations.
-- **NASA MODIS:** Satellite imagery and fire-related observations.
-- **NASA VIIRS:** Thermal anomaly and active fire detection data.
-- **Sentinel-2:** Multispectral satellite imagery useful for environmental monitoring.
+- **NASA MODIS:** Satellite observations for environmental monitoring.
+- **NASA VIIRS:** Active fire and thermal anomaly data.
+- **Sentinel-2:** Multispectral satellite imagery.
+- **Public Wildfire Image Datasets:** Additional imagery for smoke and fire classification.
 
-## Machine Learning Approach
+Dataset selection will consider image quality, available labels, class balance, and suitability for machine learning experiments.
 
-The project will investigate lightweight machine learning architectures that could potentially operate within the computational and power limitations of satellites.
+## Experimental Design
 
-Potential approaches include:
+The project will compare multiple experimental conditions.
 
-- Convolutional Neural Networks (CNNs) for identifying wildfire-related visual patterns.
-- MobileNet for lightweight image classification.
-- EfficientNet for balancing detection performance and computational efficiency.
-- Model quantization to reduce model size and computational requirements.
+### Experiment A: Baseline Model
 
-An important part of the project will be exploring the balance between detection accuracy, processing speed, memory usage, and power consumption.
+Train and evaluate the original MobileNet model without simulated corruption.
+
+This establishes the reference performance against which other experiments will be compared.
+
+### Experiment B: Radiation Fault Simulation
+
+Introduce controlled bit flips into the quantized model's weights.
+
+Investigate:
+
+- Different bit-flip probabilities.
+- Different bit positions.
+- Random versus targeted weight corruption.
+- The effect of corruption on individual model layers.
+
+### Experiment C: Weight Clipping
+
+Apply weight clipping to investigate whether restricting corrupted weight values can reduce performance degradation.
+
+Compare the results against the unprotected corrupted model.
+
+### Experiment D: Redundancy
+
+Investigate redundant model execution and prediction voting to determine whether additional model copies can improve reliability.
+
+Measure the additional computational and memory requirements.
+
+## Evaluation Metrics
+
+The following metrics will be used to evaluate the experiments.
+
+| Metric | Purpose |
+|---|---|
+| Accuracy | Overall classification correctness |
+| Precision | How many predicted wildfire detections are correct |
+| Recall | How many actual wildfire examples are successfully detected |
+| F1-Score | Balance between precision and recall |
+| Inference Time | Time required to generate a prediction |
+| Model Size | Storage required by the model |
+| Memory Overhead | Additional memory required for protection |
+| Performance Degradation | Change in model performance after corruption |
+
+Special attention will be given to **wildfire detection recall**, since missing a potential wildfire is an important failure scenario.
 
 ## Expected Outcomes
 
-The expected outcome is a working prototype that demonstrates how onboard machine learning could support earlier wildfire detection.
+The project aims to:
 
-The prototype will aim to:
-
-- Identify potential wildfire indicators in satellite imagery.
-- Perform machine learning inference without requiring continuous cloud processing.
-- Demonstrate how lightweight AI models can be optimized for resource-constrained environments.
-- Explore the potential for faster wildfire alerts through intelligent satellite systems.
+- Demonstrate how simulated radiation-induced bit flips affect quantized neural network performance.
+- Identify which bit positions and model layers are most vulnerable.
+- Measure the impact of weight corruption on wildfire detection recall.
+- Evaluate the effectiveness of weight clipping and redundancy.
+- Identify practical trade-offs between fault protection and computational overhead.
+- Develop a prototype demonstrating more fault-tolerant onboard machine learning.
 
 ## Future Development
 
-Future improvements could include:
+Potential future improvements include:
 
-- Integrating thermal satellite data with visual imagery.
-- Exploring real-time satellite data processing.
-- Testing models on hardware representative of satellite computing environments.
-- Investigating onboard processing using embedded AI accelerators.
-- Developing a communication system for transmitting wildfire alerts to ground stations.
-- Expanding the system to detect other environmental threats, including floods, deforestation, and volcanic activity.
+- Testing additional lightweight architectures such as EfficientNet.
+- Investigating alternative fault-tolerant techniques.
+- Exploring error detection and correction mechanisms.
+- Evaluating different quantization formats.
+- Simulating more realistic radiation-induced fault patterns.
+- Testing optimized models on embedded hardware representative of satellite computing environments.
+- Exploring onboard wildfire alert generation and ground station communication.
+
+## Project Limitations
+
+This project uses software-based fault injection to simulate radiation-induced bit errors.
+
+It does not expose physical hardware to radiation or constitute satellite hardware radiation qualification.
+
+The simulated faults provide a controlled way to investigate the potential impact of memory corruption on machine learning model reliability.
+
+Actual radiation effects depend on hardware architecture, particle energy, device characteristics, and operating conditions.
 
 ## Project Status
 
 **Status:** Planning / Initial Development
 
-This project is currently focused on researching and developing a prototype for onboard machine learning-based wildfire detection.
+The project is currently focused on researching radiation effects on onboard computing systems, developing a wildfire detection model, and designing controlled fault-injection experiments.
 
-The long-term vision is to demonstrate how intelligent satellites can independently analyze environmental data and identify potential threats with minimal dependence on ground-based processing.
+The long-term objective is to demonstrate how software-level fault-tolerance techniques can improve the reliability of machine learning systems operating in space environments.
 
 ---
 
-**Project Focus:** Artificial Intelligence | Machine Learning | Satellite Technology | Edge AI | Wildfire Detection
+## Project Focus
+
+Artificial Intelligence | Space Technology | Machine Learning | Edge AI | Radiation Effects | Fault-Tolerant Computing | Wildfire Detection
+
+**Author:** Daryan Wynter
