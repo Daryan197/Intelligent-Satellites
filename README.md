@@ -177,4 +177,3 @@ The long-term objective is to demonstrate how software-level fault-tolerance tec
 
 Artificial Intelligence | Space Technology | Machine Learning | Edge AI | Radiation Effects | Fault-Tolerant Computing | Wildfire Detection
 
-**Author:** Daryan Wynter
