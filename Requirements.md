@@ -318,6 +318,5 @@ By combining lightweight machine learning, software-based fault simulation, and 
 
 ---
 
-**Project Author:** Daryan Wynter
 
 **Project Focus:** Artificial Intelligence, Space Technology, Machine Learning, Edge AI, Radiation Effects, Fault-Tolerant Computing, and Wildfire Detection.
