@@ -2,7 +2,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.api.routes import health
+from app.api.routes import health, predict
 
 app = FastAPI(
     title="SENTINEL-X API",
@@ -10,7 +10,6 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Allow the React frontend to communicate with the backend
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -22,8 +21,8 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Register API routes
 app.include_router(health.router, prefix="/api")
+app.include_router(predict.router, prefix="/api")
 
 
 @app.get("/")
