@@ -1,5 +1,5 @@
-
 # Radiation-Robust Intelligent Satellites
+
 ### Evaluating and Improving the Fault Tolerance of Quantized Machine Learning Models for Onboard Wildfire Detection
 
 ## Overview
@@ -42,29 +42,29 @@ The proposed system follows this workflow:
 
 ## Technical Concepts
 
-| Concept | Description |
-|---|---|
-| Single-Event Upset (SEU) | A radiation-induced change in the state of a memory bit |
-| MobileNet | A lightweight convolutional neural network architecture |
-| Quantization | Reducing model weight precision, such as FP32 to INT8 |
-| Bit-Flip Injection | Artificially changing binary bits to simulate memory corruption |
-| Edge AI | Running machine learning directly on local hardware |
-| Fault Tolerance | The ability of a system to continue operating despite errors |
-| Weight Clipping | Restricting model weights to a predefined numerical range |
-| Redundancy | Using additional computations or model copies to detect or mitigate errors |
+| Concept                  | Description                                                                |
+| ------------------------ | -------------------------------------------------------------------------- |
+| Single-Event Upset (SEU) | A radiation-induced change in the state of a memory bit                    |
+| MobileNet                | A lightweight convolutional neural network architecture                    |
+| Quantization             | Reducing model weight precision, such as FP32 to INT8                      |
+| Bit-Flip Injection       | Artificially changing binary bits to simulate memory corruption            |
+| Edge AI                  | Running machine learning directly on local hardware                        |
+| Fault Tolerance          | The ability of a system to continue operating despite errors               |
+| Weight Clipping          | Restricting model weights to a predefined numerical range                  |
+| Redundancy               | Using additional computations or model copies to detect or mitigate errors |
 
 ## Proposed Technologies
 
-| Technology | Purpose |
-|---|---|
-| Python | Primary programming language |
-| PyTorch | Model development and training |
-| TensorFlow Lite | INT8 model conversion and deployment experiments |
-| NumPy | Binary manipulation and fault injection |
-| OpenCV | Image processing |
-| Scikit-learn | Model evaluation |
-| Matplotlib | Experimental visualization |
-| Jupyter Notebook | Research and experimentation |
+| Technology       | Purpose                                          |
+| ---------------- | ------------------------------------------------ |
+| Python           | Primary programming language                     |
+| PyTorch          | Model development and training                   |
+| TensorFlow Lite  | INT8 model conversion and deployment experiments |
+| NumPy            | Binary manipulation and fault injection          |
+| OpenCV           | Image processing                                 |
+| Scikit-learn     | Model evaluation                                 |
+| Matplotlib       | Experimental visualization                       |
+| Jupyter Notebook | Research and experimentation                     |
 
 ## Dataset Sources
 
@@ -117,16 +117,16 @@ Measure the additional computational and memory requirements.
 
 The following metrics will be used to evaluate the experiments.
 
-| Metric | Purpose |
-|---|---|
-| Accuracy | Overall classification correctness |
-| Precision | How many predicted wildfire detections are correct |
-| Recall | How many actual wildfire examples are successfully detected |
-| F1-Score | Balance between precision and recall |
-| Inference Time | Time required to generate a prediction |
-| Model Size | Storage required by the model |
-| Memory Overhead | Additional memory required for protection |
-| Performance Degradation | Change in model performance after corruption |
+| Metric                  | Purpose                                                     |
+| ----------------------- | ----------------------------------------------------------- |
+| Accuracy                | Overall classification correctness                          |
+| Precision               | How many predicted wildfire detections are correct          |
+| Recall                  | How many actual wildfire examples are successfully detected |
+| F1-Score                | Balance between precision and recall                        |
+| Inference Time          | Time required to generate a prediction                      |
+| Model Size              | Storage required by the model                               |
+| Memory Overhead         | Additional memory required for protection                   |
+| Performance Degradation | Change in model performance after corruption                |
 
 Special attention will be given to **wildfire detection recall**, since missing a potential wildfire is an important failure scenario.
 
@@ -176,4 +176,3 @@ The long-term objective is to demonstrate how software-level fault-tolerance tec
 ## Project Focus
 
 Artificial Intelligence | Space Technology | Machine Learning | Edge AI | Radiation Effects | Fault-Tolerant Computing | Wildfire Detection
-

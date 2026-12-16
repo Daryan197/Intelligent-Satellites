@@ -48,6 +48,16 @@ class WildfireInference:
             self.output_details["quantization"]
         )
 
+    def get_model_info(self):
+        return {
+            "id": "mobilenetv2-wildfire-int8",
+            "name": "MobileNetV2 Wildfire Classifier",
+            "architecture": "MobileNetV2",
+            "precision": "INT8",
+            "sizeMB": round(MODEL_PATH.stat().st_size / (1024 * 1024), 2),
+            "trained": True,
+        }
+
     def predict(self, image_bytes):
 
         image = Image.open(BytesIO(image_bytes))

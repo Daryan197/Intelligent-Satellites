@@ -4,3 +4,6 @@ sqlalchemy
 pydantic
 python-dotenv
 python-multipart
+numpy>=1.23.5,<2
+Pillow>=9.4
+tensorflow==2.15.1
